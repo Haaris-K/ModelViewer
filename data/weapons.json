@@ -1,0 +1,67 @@
+[
+  {
+    "id": "buster-sword",
+    "name": "Buster Sword",
+    "game": "Final Fantasy VII (PS1)",
+    "iconicUser": "Cloud Strife",
+    "model": "3D/Buster Sword.glb",
+    "summary": "Cloud's signature broadsword, first wielded by Zack Fair, handed down to him after his death. If that spoiled you my guy this game is OLD.",
+    "details": [
+      "Length: Approx. 6 feet (1.8 m)",
+      "Origin: Midgar / SOLDIER",
+      "Notable Feature: Twin Materia slots forged near the handguard"
+    ]
+  },
+  {
+    "id": "energy-sword",
+    "name": "Type-1 Energy Sword",
+    "game": "Halo (Xbox)",
+    "iconicUser": "Thel 'Vadam (The Arbiter)",
+    "model": "3D/Emergy Sword.glb",
+    "summary": "A traditional Sangheili close-quarters weapon projecting twin blades of superheated plasma.",
+    "details": [
+      "Classification: Plasma melee weapon",
+      "Origin: Sanghelios / Covenant",
+      "Notable Feature: Magnetic field emitters shape ionized gas into dual edges"
+    ]
+  },
+  {
+    "id": "kingdom-key",
+    "name": "Kingdom Key",
+    "game": "Kingdom Hearts (PS2)",
+    "iconicUser": "Sora",
+    "model": "3D/Kingdom Key.glb",
+    "summary": "While many people have wielded the Kingdom Key, it's considered Sora's signature weapon. It's primary uses are slashing, locking and unlocking worlds, and traversing time.",
+    "details": [
+      "Classification: Keyblade",
+      "Origin: Destiny Islands",
+      "Notable Feature: Crown-shaped teeth and silver Mickey Mouse keychain"
+    ]
+  },
+  {
+    "id": "master-sword",
+    "name": "Master Sword",
+    "game": "The Legend of Zelda (N64)",
+    "iconicUser": "Link",
+    "model": "3D/Master Sword.glb",
+    "summary": "The sacred Blade of Evil's Bane, forged by the goddess Hylia and wielded by the chosen hero.",
+    "details": [
+      "Classification: Sacred longsword",
+      "Origin: Hyrule",
+      "Notable Feature: Winged crossguard bearing the Triforce emblem"
+    ]
+  },
+  {
+    "id": "monado",
+    "name": "The Monado",
+    "game": "Xenoblade Chronicles (Nintendo Wii)",
+    "iconicUser": "Shulk",
+    "model": "3D/Monado.glb",
+    "summary": "An ancient ether-manipulating blade wielded by Shulk that grants visions of the future. Many call it the 'Xenoblade', but each Xenoblade Chronicles has had a different signature blade that represents the games title.",
+    "details": [
+      "Classification: Ether energy blade",
+      "Origin: Bionis",
+      "Notable Feature: Glowing kanji symbol core that channels Monado Arts"
+    ]
+  }
+]

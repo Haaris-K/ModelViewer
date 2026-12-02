@@ -4,69 +4,142 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kingdom Key - 3D Viewer</title>
+    <title>Video Game Sword Museum</title>
     <link rel="stylesheet" href="css/style.css">
-    <!-- Google Model Viewer component -->
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
 </head>
 
 <body>
-    <main class="container">
-        <!-- 3D Model Viewer -->
-        <model-viewer 
-            id="keyblade-viewer"
-            src="3D/Kingdom Key.glb" 
-            ar 
-            ar-modes="webxr scene-viewer quick-look" 
-            camera-controls 
-            tone-mapping="neutral" 
-            shadow-intensity="0.93" 
-            exposure="0.83" 
-            shadow-softness="0.29">
+    <main class="museum">
+        <!-- Welcome Screen Overlay -->
+        <div id="welcome-screen" class="welcome-screen">
+            <h1 class="welcome-title">Welcome to the Video Game Sword History Museum!</h1>
+            <p class="welcome-prompt">Click anywhere to enter the museum</p>
+        </div>
 
-            <!-- Hotspots with positions and data-key linking to JSON content -->
-            <button class="Hotspot" slot="hotspot-2" 
-                data-position="0.8810567918301143m 0.009092064596489369m 0.2553258547316577m" 
-                data-normal="0.0022260699474844466m 0.999997239006762m -0.0007527226860260755m" 
-                data-visibility-attribute="visible" 
-                data-key="mickey">
-                <div class="HotspotAnnotation">mickey</div>
-            </button>
+        <!-- Back Button (visible when viewing a single sword) -->
+        <button id="back-btn" class="back-btn" type="button">
+            &larr; Back to Museum
+        </button>
 
-            <button class="Hotspot" slot="hotspot-3" 
-                data-position="-0.7501878641224747m 0.028411784722266464m -0.11007935099096888m" 
-                data-normal="0.0001360941075410771m 0.9999991088689758m 0.0013280586012556744m" 
-                data-visibility-attribute="visible" 
-                data-key="teeth">
-                <div class="HotspotAnnotation">teeth</div>
-            </button>
-
-            <button class="Hotspot" slot="hotspot-4" 
-                data-position="0.4477492125761282m 0.043100319664652m -0.0015527916452239277m" 
-                data-normal="-0.001267181538844683m 0.951438392701315m 0.30783661111844063m" 
-                data-visibility-attribute="visible" 
-                data-key="handle">
-                <div class="HotspotAnnotation">handle</div>
-            </button>
-
-            <!-- Loading progress bar -->
-            <div class="progress-bar hide" slot="progress-bar">
-                <div class="update-bar"></div>
+        <!-- Row of Swords on Pedestals -->
+        <section class="gallery" id="gallery">
+            <div class="exhibit" data-weapon="buster-sword">
+                <model-viewer class="weapon-viewer" src="3D/Buster Sword.glb" alt="Buster Sword"
+                    camera-orbit="0deg 75deg 110%" field-of-view="auto" disable-zoom tone-mapping="neutral"
+                    shadow-intensity="0.93" exposure="0.85" interaction-prompt="none">
+                </model-viewer>
+                <model-viewer class="pedestal-viewer" src="3D/Pedestal.glb" alt="Display Pedestal"
+                    camera-orbit="0deg 75deg 105%" disable-zoom tone-mapping="neutral" shadow-intensity="0.8"
+                    exposure="0.9" interaction-prompt="none">
+                </model-viewer>
+                <span class="exhibit-label">Buster Sword</span>
             </div>
 
-            <!-- AR buttons -->
-            <button slot="ar-button" id="ar-button">
-                View in your space
-            </button>
-            <div id="ar-prompt">
-                <img src="https://modelviewer.dev/shared-assets/icons/hand.png" alt="AR Prompt Icon">
+            <div class="exhibit" data-weapon="energy-sword">
+                <model-viewer class="weapon-viewer" src="3D/Emergy Sword.glb" alt="Energy Sword"
+                    camera-orbit="0deg 75deg 110%" field-of-view="auto" disable-zoom tone-mapping="neutral"
+                    shadow-intensity="0.93" exposure="0.85" interaction-prompt="none">
+                </model-viewer>
+                <model-viewer class="pedestal-viewer" src="3D/Pedestal.glb" alt="Display Pedestal"
+                    camera-orbit="0deg 75deg 105%" disable-zoom tone-mapping="neutral" shadow-intensity="0.8"
+                    exposure="0.9" interaction-prompt="none">
+                </model-viewer>
+                <span class="exhibit-label">Energy Sword</span>
             </div>
-        </model-viewer>
 
-        <!-- Description Box below the 3D Model -->
-        <div id="info-box" class="info-box">
-            <h2 id="info-title">Click a hotspot</h2>
-            <p id="info-description">Click any of the points on the 3D model above to read more details.</p>
+            <div class="exhibit" data-weapon="kingdom-key">
+                <model-viewer class="weapon-viewer" src="3D/Kingdom Key.glb" alt="Kingdom Key"
+                    camera-orbit="0deg 75deg 110%" field-of-view="auto" disable-zoom tone-mapping="neutral"
+                    shadow-intensity="0.93" exposure="0.85" interaction-prompt="none">
+                </model-viewer>
+                <model-viewer class="pedestal-viewer" src="3D/Pedestal.glb" alt="Display Pedestal"
+                    camera-orbit="0deg 75deg 105%" disable-zoom tone-mapping="neutral" shadow-intensity="0.8"
+                    exposure="0.9" interaction-prompt="none">
+                </model-viewer>
+                <span class="exhibit-label">Kingdom Key</span>
+            </div>
+
+            <div class="exhibit" data-weapon="master-sword">
+                <model-viewer class="weapon-viewer" src="3D/Master Sword.glb" alt="Master Sword"
+                    camera-orbit="0deg 75deg 110%" field-of-view="auto" disable-zoom tone-mapping="neutral"
+                    shadow-intensity="0.93" exposure="0.85" interaction-prompt="none">
+                </model-viewer>
+                <model-viewer class="pedestal-viewer" src="3D/Pedestal.glb" alt="Display Pedestal"
+                    camera-orbit="0deg 75deg 105%" disable-zoom tone-mapping="neutral" shadow-intensity="0.8"
+                    exposure="0.9" interaction-prompt="none">
+                </model-viewer>
+                <span class="exhibit-label">Master Sword</span>
+            </div>
+
+            <div class="exhibit" data-weapon="monado">
+                <model-viewer class="weapon-viewer" src="3D/Monado.glb" alt="The Monado" camera-orbit="0deg 75deg 110%"
+                    field-of-view="auto" disable-zoom tone-mapping="neutral" shadow-intensity="0.93" exposure="0.85"
+                    interaction-prompt="none">
+                </model-viewer>
+                <model-viewer class="pedestal-viewer" src="3D/Pedestal.glb" alt="Display Pedestal"
+                    camera-orbit="0deg 75deg 105%" disable-zoom tone-mapping="neutral" shadow-intensity="0.8"
+                    exposure="0.9" interaction-prompt="none">
+                </model-viewer>
+                <span class="exhibit-label">The Monado</span>
+            </div>
+        </section>
+
+        <!-- Text Window (appears to the right when a sword is selected) -->
+        <aside id="info-panel" class="info-panel" aria-live="polite">
+            <p id="weapon-game" class="weapon-game"></p>
+            <h1 id="weapon-name" class="weapon-name"></h1>
+
+            <div class="iconic-user-box">
+                <span class="section-label">Most Iconic User</span>
+                <p id="weapon-user" class="weapon-user"></p>
+            </div>
+
+            <p id="weapon-summary" class="weapon-summary"></p>
+            <ul id="weapon-details" class="weapon-details"></ul>
+
+            <!-- Sword Clash / Comparison Controls -->
+            <div class="clash-section">
+                <button id="compare-btn" class="compare-btn" type="button">
+                    Clash With Another Sword
+                </button>
+                <div id="clash-picker" class="clash-picker" hidden>
+                    <p class="clash-picker-label">Choose a sword to clash against:</p>
+                    <div id="clash-options" class="clash-options"></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Clash Result Box (appears below the winning weapon) -->
+        <div id="clash-result" class="clash-result" aria-live="polite">
+            <div class="clash-result-header">
+                <span class="section-label">Clash Result</span>
+                <button id="dismiss-clash-btn" class="dismiss-clash-btn" type="button">Dismiss</button>
+            </div>
+            <p id="clash-result-title" class="clash-result-title"></p>
+            <p id="clash-result-reason" class="clash-result-reason"></p>
+        </div>
+
+        <!-- Level & EXP Display (bottom right on the scrolling screen) -->
+        <section id="level-hud" class="level-hud" aria-live="polite">
+            <div class="level-hud-header">
+                <span id="level-label" class="level-label">Level 1</span>
+                <span id="exp-text" class="exp-text">0 / 1 EXP</span>
+            </div>
+            <div class="exp-bar-track">
+                <div id="exp-bar-fill" class="exp-bar-fill"></div>
+            </div>
+        </section>
+
+        <!-- Random Trivia Modal -->
+        <div id="trivia-modal" class="trivia-modal" role="dialog" aria-modal="true" aria-labelledby="trivia-question">
+            <div class="trivia-card">
+                <p id="trivia-weapon" class="trivia-weapon"></p>
+                <h2 id="trivia-question" class="trivia-question"></h2>
+                <div id="trivia-options" class="trivia-options"></div>
+                <p id="trivia-feedback" class="trivia-feedback" hidden></p>
+                <button id="trivia-close-btn" class="trivia-close-btn" type="button" hidden>Continue</button>
+            </div>
         </div>
     </main>
 

@@ -1,0 +1,42 @@
+{
+  "buster-sword|energy-sword": {
+    "winner": "energy-sword",
+    "reason": "Superheated plasma effortlessly slices through solid steel, overwhelming the Buster Sword's heavy physical blade."
+  },
+  "buster-sword|kingdom-key": {
+    "winner": "kingdom-key",
+    "reason": "The Kingdom Key channels light magic and cosmic sealing power, outmatching a purely physical broadsword."
+  },
+  "buster-sword|master-sword": {
+    "winner": "master-sword",
+    "reason": "Forged with sacred Hylian magic, the Master Sword's enchanted edge and agility prevail over raw weight."
+  },
+  "buster-sword|monado": {
+    "winner": "monado",
+    "reason": "The Monado's ether blade and foresight allow its wielder to read and cleave right past heavy broadsword strikes."
+  },
+  "energy-sword|kingdom-key": {
+    "winner": "kingdom-key",
+    "reason": "Keyblade magic deflects energy strikes and channels light strong enough to shatter the plasma emitter."
+  },
+  "energy-sword|master-sword": {
+    "winner": "master-sword",
+    "reason": "Goddess-forged durability and Sword Beams let the Master Sword withstand intense plasma heat and counter from range."
+  },
+  "energy-sword|monado": {
+    "winner": "monado",
+    "reason": "The Monado manipulates ether energy directly, disrupting plasma containment while predicting every lunge."
+  },
+  "kingdom-key|master-sword": {
+    "winner": "master-sword",
+    "reason": "As the sacred Blade of Evil's Bane, the Master Sword's ancient sealing power edges out the Kingdom Key in a direct duel."
+  },
+  "kingdom-key|monado": {
+    "winner": "monado",
+    "reason": "With Monado Arts and visions of the future, the Monado anticipates and counters Keyblade combos before they land."
+  },
+  "master-sword|monado": {
+    "winner": "monado",
+    "reason": "While the Master Sword is timelessly sacred, the Monado's reality-bending ether arts give it the decisive upper hand."
+  }
+}

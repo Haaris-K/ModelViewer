@@ -1,4 +1,40 @@
-/* Simple, clean styling for mid-fidelity prototype */
+/* Custom Fonts */
+@font-face {
+    font-family: "Game";
+    src: url("../fonts/GAME_glm.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Gamers";
+    src: url("../fonts/GamersDemoRegular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Gamers";
+    src: url("../fonts/GamersDemoItalic.ttf") format("truetype");
+    font-weight: 400;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: "Gamers";
+    src: url("../fonts/GamersDemoBold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Gamers";
+    src: url("../fonts/GamersDemoBoldItalic.ttf") format("truetype");
+    font-weight: 700;
+    font-style: italic;
+}
+
+/* Reset & Base Styles */
 * {
     margin: 0;
     padding: 0;
@@ -6,156 +42,674 @@
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background-color: #f8f9fa;
-    color: #212529;
-    padding: 24px;
+    font-family: "Gamers", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+/* Full-screen museum backdrop */
+.museum {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background-image: url("../images/background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     display: flex;
+    align-items: center;
     justify-content: center;
 }
 
-.container {
-    width: 100%;
-    max-width: 800px;
+.museum.is-dragging,
+.museum.is-dragging .gallery {
+    cursor: grabbing;
+    user-select: none;
+}
+
+/* Welcome screen overlay */
+.welcome-screen {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.65);
     display: flex;
     flex-direction: column;
-    gap: 16px;
-}
-
-/* 3D Model Viewer container */
-model-viewer {
-    width: 100%;
-    height: 480px;
-    background-color: #ffffff;
-    border: 1px solid #dee2e6;
-    border-radius: 8px;
-    position: relative;
-}
-
-/* Hotspot button dots on the 3D model */
-.Hotspot {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    border: 2px solid #ffffff;
-    background-color: #0d6efd;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
     cursor: pointer;
-    transition: transform 0.2s, background-color 0.2s;
+    z-index: 100;
+    transition: opacity 0.55s ease;
 }
 
-.Hotspot:hover {
-    transform: scale(1.15);
-    background-color: #0b5ed7;
-}
-
-.Hotspot.active {
-    background-color: #198754;
-    outline: 3px solid rgba(25, 135, 84, 0.4);
-}
-
-/* Tooltip tag attached to each hotspot */
-.HotspotAnnotation {
-    background: #ffffff;
-    border: 1px solid #ced4da;
-    border-radius: 4px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-    color: #212529;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 4px 8px;
-    position: absolute;
-    top: 50%;
-    left: calc(100% + 8px);
-    transform: translateY(-50%);
-    white-space: nowrap;
+.welcome-screen.is-hidden {
+    opacity: 0;
     pointer-events: none;
 }
 
-.Hotspot:not([data-visible]) {
-    opacity: 0.3;
+.welcome-title {
+    font-family: "Game", sans-serif;
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    line-height: 1.25;
+    max-width: 820px;
+    margin-bottom: 20px;
+    color: #ffffff;
 }
 
-/* Description card below the model */
-.info-box {
-    background-color: #ffffff;
-    border: 1px solid #dee2e6;
-    border-radius: 8px;
-    padding: 20px;
-    min-height: 100px;
+.welcome-prompt {
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    color: #ffffff;
+    animation: flashPrompt 1.8s ease-in-out infinite;
 }
 
-.info-box h2 {
-    font-size: 1.25rem;
-    margin-bottom: 8px;
-    color: #343a40;
+@keyframes flashPrompt {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.15;
+    }
 }
 
-.info-box p {
-    font-size: 0.95rem;
-    line-height: 1.5;
-    color: #6c757d;
+/* Gallery conveyor track holding all 5 exhibits */
+.gallery {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
 }
 
-/* AR Prompt / Progress Bar (standard model-viewer controls) */
-.progress-bar {
-    display: block;
-    width: 33%;
-    height: 10%;
-    max-height: 2%;
+.gallery.is-entered {
+    opacity: 1;
+    pointer-events: auto;
+    cursor: grab;
+    touch-action: none;
+}
+
+/* Individual sword + pedestal exhibit (spans screen top to bottom) */
+.exhibit {
     position: absolute;
+    left: 0;
+    bottom: 0;
+    width: clamp(280px, 38vh, 460px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: opacity 0.45s ease;
+}
+
+.exhibit.is-zoom-animating {
+    transition: transform 0.7s ease-in-out, opacity 0.45s ease;
+}
+
+.exhibit.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.exhibit.is-active,
+.exhibit.is-challenger {
+    z-index: 20;
+}
+
+/* 3D Weapon Model */
+.weapon-viewer {
+    width: 100%;
+    height: 70vh;
+    background-color: transparent;
+    cursor: pointer;
+    z-index: 2;
+    margin-bottom: -10vh;
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+/* Hovering a sword pauses movement, lifts slightly, glows, and shows name */
+.exhibit.is-hovered:not(.is-active) .weapon-viewer {
+    transform: translateY(-6px);
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.88))
+            drop-shadow(0 0 22px rgba(160, 215, 255, 0.72))
+            brightness(1.12);
+}
+
+.exhibit.is-active .weapon-viewer {
+    cursor: grab;
+    filter: none;
+}
+
+.exhibit.is-active .weapon-viewer:active {
+    cursor: grabbing;
+}
+
+/* Swinging animations during sword clash */
+.weapon-viewer.swing-left {
+    animation: swingLeft 0.95s ease-in-out;
+}
+
+.weapon-viewer.swing-right {
+    animation: swingRight 0.95s ease-in-out;
+}
+
+@keyframes swingLeft {
+    0%   { transform: translateX(0) rotate(0deg); }
+    20%  { transform: translateX(-18px) rotate(-18deg); }
+    40%  { transform: translateX(52px) rotate(32deg); }
+    58%  { transform: translateX(-10px) rotate(-12deg); }
+    78%  { transform: translateX(52px) rotate(32deg); }
+    100% { transform: translateX(0) rotate(0deg); }
+}
+
+@keyframes swingRight {
+    0%   { transform: translateX(0) rotate(0deg); }
+    20%  { transform: translateX(18px) rotate(18deg); }
+    40%  { transform: translateX(-52px) rotate(-32deg); }
+    58%  { transform: translateX(10px) rotate(12deg); }
+    78%  { transform: translateX(-52px) rotate(-32deg); }
+    100% { transform: translateX(0) rotate(0deg); }
+}
+
+/* 3D Pedestal Model */
+.pedestal-viewer {
+    width: 100%;
+    height: 40vh;
+    background-color: transparent;
+    z-index: 1;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+
+/* Hide pedestal and label when zoomed into the weapon */
+.exhibit.is-zoomed .pedestal-viewer {
+    opacity: 0;
+}
+
+/* Weapon name label (hidden until hovering over the sword) */
+.exhibit-label {
+    position: absolute;
+    bottom: 24px;
     left: 50%;
+    padding: 6px 18px;
+    background-color: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    color: #ffffff;
+    text-align: center;
+    white-space: nowrap;
+    z-index: 5;
+    opacity: 0;
+    transform: translate(-50%, 6px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.exhibit.is-hovered:not(.is-zoomed) .exhibit-label {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.exhibit.is-zoomed .exhibit-label {
+    opacity: 0;
+}
+
+/* Information panel on the right (partially opaque black background) */
+.info-panel {
+    position: fixed;
+    right: 6%;
     top: 50%;
-    transform: translate3d(-50%, -50%, 0);
-    border-radius: 25px;
-    box-shadow: 0px 3px 10px 3px rgba(0, 0, 0, 0.5), 0px 0px 5px 1px rgba(0, 0, 0, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    background-color: rgba(0, 0, 0, 0.5);
+    transform: translate(30px, -50%);
+    width: 40%;
+    max-width: 460px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 28px 32px;
+    background-color: rgba(0, 0, 0, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 30;
+    transition: opacity 0.45s ease, transform 0.45s ease;
 }
 
-.progress-bar.hide {
-    visibility: hidden;
-    transition: visibility 0.3s;
+.info-panel.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(0, -50%);
 }
 
-.update-bar {
-    background-color: rgba(255, 255, 255, 0.9);
+.section-label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #aaaaaa;
+    margin-bottom: 4px;
+}
+
+.weapon-game {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #bbbbbb;
+    margin-bottom: 6px;
+}
+
+.weapon-name {
+    font-family: "Game", sans-serif;
+    font-size: 1.75rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    margin-bottom: 12px;
+    color: #ffffff;
+}
+
+.iconic-user-box {
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-left: 3px solid rgba(255, 255, 255, 0.65);
+    border-radius: 4px;
+}
+
+.weapon-user {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #ffffff;
+}
+
+.weapon-summary {
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: #e2e2e2;
+    margin-bottom: 16px;
+}
+
+.weapon-details {
+    list-style: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.weapon-details li {
+    font-size: 0.9rem;
+    color: #cccccc;
+    line-height: 1.4;
+}
+
+/* Clash Result Box below the winning weapon */
+.clash-result {
+    position: fixed;
+    left: 28%;
+    bottom: 24px;
+    transform: translate(-50%, 16px);
+    width: 38%;
+    max-width: 440px;
+    padding: 16px 20px;
+    background-color: rgba(0, 0, 0, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 35;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.clash-result.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+}
+
+.clash-result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.clash-result-header .section-label {
+    margin-bottom: 0;
+}
+
+.dismiss-clash-btn {
+    padding: 4px 10px;
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.dismiss-clash-btn:hover {
+    background-color: rgba(255, 255, 255, 0.28);
+}
+
+.clash-result-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 4px;
+}
+
+.clash-result-reason {
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: #e5e5e5;
+}
+
+/* Clash Button & Opponent Picker */
+.clash-section {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.compare-btn {
+    width: 100%;
+    padding: 10px 16px;
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.compare-btn:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+.clash-picker {
+    margin-top: 12px;
+}
+
+.clash-picker-label {
+    font-size: 0.85rem;
+    color: #cccccc;
+    margin-bottom: 8px;
+}
+
+.clash-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.clash-option-btn {
+    padding: 8px 10px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 5px;
+    font-size: 0.85rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.clash-option-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* Back button */
+.back-btn {
+    position: fixed;
+    top: 24px;
+    left: 24px;
+    padding: 10px 18px;
+    background-color: rgba(0, 0, 0, 0.75);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 40;
+    transition: opacity 0.35s ease, background-color 0.2s ease;
+}
+
+.back-btn.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.back-btn:hover {
+    background-color: rgba(0, 0, 0, 0.92);
+}
+
+/* Level & EXP HUD (bottom right on the scrolling screen) */
+.level-hud {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 240px;
+    padding: 12px 16px;
+    background-color: rgba(0, 0, 0, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 25;
+    transition: opacity 0.35s ease;
+}
+
+.level-hud.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.level-hud-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+}
+
+.level-label {
+    font-family: "Game", sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    color: #ffffff;
+}
+
+.exp-text {
+    font-size: 0.85rem;
+    color: #cccccc;
+}
+
+.exp-bar-track {
+    width: 100%;
+    height: 10px;
+    background-color: rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.exp-bar-fill {
     width: 0%;
     height: 100%;
-    border-radius: 25px;
-    float: left;
-    transition: width 0.3s;
+    background-color: #ffffff;
+    border-radius: 999px;
+    transition: width 0.45s ease;
 }
 
-#ar-button {
-    background-image: url(https://modelviewer.dev/shared-assets/icons/ic_view_in_ar_new_googblue_48dp.png);
-    background-repeat: no-repeat;
-    background-size: 20px 20px;
-    background-position: 12px 50%;
-    background-color: #fff;
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    white-space: nowrap;
-    bottom: 16px;
-    padding: 0px 16px 0px 40px;
+/* Trivia Modal */
+.trivia-modal {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 60;
+    transition: opacity 0.3s ease;
+}
+
+.trivia-modal.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.trivia-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 26px 28px;
+    background-color: rgba(0, 0, 0, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+}
+
+.trivia-weapon {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #bbbbbb;
+    margin-bottom: 8px;
+}
+
+.trivia-question {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #ffffff;
+    margin-bottom: 18px;
+}
+
+.trivia-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.trivia-option-btn {
+    text-align: left;
+    padding: 10px 14px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+    font-size: 0.95rem;
     font-family: inherit;
-    font-size: 14px;
-    color: #4285f4;
-    height: 36px;
-    line-height: 36px;
-    border-radius: 18px;
-    border: 1px solid #dadce0;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-#ar-prompt {
-    position: absolute;
-    left: 50%;
-    bottom: 60px;
-    transform: translateX(-50%);
-    display: none;
+.trivia-option-btn:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.55);
 }
 
-model-viewer[ar-status="session-started"] > #ar-prompt {
-    display: block;
+.trivia-option-btn:disabled {
+    cursor: default;
+}
+
+.trivia-option-btn.is-correct {
+    background-color: rgba(46, 160, 67, 0.45);
+    border-color: #4ade80;
+}
+
+.trivia-option-btn.is-wrong {
+    background-color: rgba(220, 38, 38, 0.45);
+    border-color: #f87171;
+}
+
+.trivia-feedback {
+    margin-top: 14px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #f1f1f1;
+}
+
+.trivia-close-btn {
+    margin-top: 14px;
+    width: 100%;
+    padding: 10px 16px;
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.trivia-close-btn:hover {
+    background-color: rgba(255, 255, 255, 0.28);
+}
+
+/* Responsive adjustment for smaller screens */
+@media (max-width: 820px) {
+    .gallery {
+        height: 100vh;
+    }
+
+    .exhibit {
+        width: clamp(220px, 48vw, 320px);
+    }
+
+    .weapon-viewer {
+        height: 68vh;
+        margin-bottom: -8vh;
+    }
+
+    .pedestal-viewer {
+        height: 40vh;
+    }
+
+    .info-panel {
+        right: 5%;
+        left: 5%;
+        top: auto;
+        bottom: 20px;
+        width: auto;
+        max-width: none;
+        transform: translateY(20px);
+    }
+
+    .info-panel.is-visible {
+        transform: translateY(0);
+    }
+
+    .clash-result {
+        left: 5%;
+        right: 5%;
+        top: 46%;
+        bottom: auto;
+        width: auto;
+        max-width: none;
+        transform: translateY(12px);
+    }
+
+    .clash-result.is-visible {
+        transform: translateY(0);
+    }
+
+    .level-hud {
+        right: 16px;
+        bottom: 16px;
+        width: 210px;
+    }
 }
