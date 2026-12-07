@@ -1,37 +1,16 @@
 /* Custom Fonts */
 @font-face {
-    font-family: "Game";
-    src: url("../fonts/GAME_glm.ttf") format("truetype");
+    font-family: "Audiowide";
+    src: url("../fonts/Audiowide-Regular.ttf") format("truetype");
     font-weight: 400;
     font-style: normal;
 }
 
 @font-face {
-    font-family: "Gamers";
-    src: url("../fonts/GamersDemoRegular.ttf") format("truetype");
+    font-family: "Michroma";
+    src: url("../fonts/Michroma-Regular.ttf") format("truetype");
     font-weight: 400;
     font-style: normal;
-}
-
-@font-face {
-    font-family: "Gamers";
-    src: url("../fonts/GamersDemoItalic.ttf") format("truetype");
-    font-weight: 400;
-    font-style: italic;
-}
-
-@font-face {
-    font-family: "Gamers";
-    src: url("../fonts/GamersDemoBold.ttf") format("truetype");
-    font-weight: 700;
-    font-style: normal;
-}
-
-@font-face {
-    font-family: "Gamers";
-    src: url("../fonts/GamersDemoBoldItalic.ttf") format("truetype");
-    font-weight: 700;
-    font-style: italic;
 }
 
 /* Reset & Base Styles */
@@ -42,7 +21,7 @@
 }
 
 body {
-    font-family: "Gamers", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: "Michroma", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     color: #ffffff;
     overflow: hidden;
 }
@@ -89,7 +68,7 @@ body {
 }
 
 .welcome-title {
-    font-family: "Game", sans-serif;
+    font-family: "Audiowide", sans-serif;
     font-size: clamp(2rem, 4.5vw, 3.5rem);
     font-weight: 400;
     letter-spacing: 0.03em;
@@ -302,7 +281,7 @@ body {
 }
 
 .weapon-name {
-    font-family: "Game", sans-serif;
+    font-family: "Audiowide", sans-serif;
     font-size: 1.75rem;
     font-weight: 400;
     letter-spacing: 0.03em;
@@ -524,7 +503,7 @@ body {
 }
 
 .level-label {
-    font-family: "Game", sans-serif;
+    font-family: "Audiowide", sans-serif;
     font-size: 1rem;
     font-weight: 400;
     letter-spacing: 0.03em;

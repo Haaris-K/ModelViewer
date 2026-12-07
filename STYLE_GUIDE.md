@@ -22,11 +22,13 @@ ModelViewer/
 │   ├── trivia.json
 │   └── weapons.json
 ├── fonts/
+│   ├── Audiowide-Regular.ttf
 │   ├── GAME_glm.ttf
 │   ├── GamersDemoBold.ttf
 │   ├── GamersDemoBoldItalic.ttf
 │   ├── GamersDemoItalic.ttf
-│   └── GamersDemoRegular.ttf
+│   ├── GamersDemoRegular.ttf
+│   └── Michroma-Regular.ttf
 ├── images/
 │   ├── background.png
 │   └── panorama.png
@@ -64,27 +66,28 @@ The prototype keeps a neutral dark-over-photo color scheme so the 3D models and 
 ## 3. Typography
 
 ### Font Families
-- **Main Headers (`Game`):** Loaded from `fonts/GAME_glm.ttf` and applied to `.welcome-title` and `.weapon-name`.
-- **Body & UI Text (`Gamers`):** Loaded from `fonts/GamersDemoRegular.ttf`, `GamersDemoItalic.ttf`, `GamersDemoBold.ttf`, and `GamersDemoBoldItalic.ttf`, set on `body` with system sans-serif fallbacks:
+- **Main Headers (`Audiowide`):** Loaded from `fonts/Audiowide-Regular.ttf` and applied to `.welcome-title`, `.weapon-name`, and `.level-label`.
+- **Body & UI Text (`Michroma`):** Loaded from `fonts/Michroma-Regular.ttf`, set on `body` with system sans-serif fallbacks:
 ```css
-font-family: "Gamers", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+font-family: "Michroma", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 ```
 
 ### Type Scale
 
 | Role | Class | Font | Size | Weight | Styling |
 | --- | --- | --- | --- | --- | --- |
-| Welcome Title | `.welcome-title` | `Game` | `clamp(2rem, 4.5vw, 3.5rem)` | `400` | `line-height: 1.25`, `letter-spacing: 0.03em` |
-| Weapon Name (Detail) | `.weapon-name` | `Game` | `1.75rem` | `400` | `letter-spacing: 0.03em` |
-| Iconic User Name | `.weapon-user` | `Gamers` | `1rem` | `500` | — |
-| Welcome Prompt | `.welcome-prompt` | `Gamers` | `1rem` | `400` | `letter-spacing: 0.04em` |
-| Clash Result Title | `.clash-result-title` | `Gamers` | `1rem` | `600` | — |
-| Summary Text | `.weapon-summary` | `Gamers` | `0.98rem` | `400` | `line-height: 1.6` |
-| Hover Exhibit Label | `.exhibit-label` | `Gamers` | `0.95rem` | `400` | `letter-spacing: 0.02em` |
-| Detail List & Reason | `.weapon-details li`, `.clash-result-reason` | `Gamers` | `0.9rem` | `400` | `line-height: 1.4` – `1.45` |
-| Game / Origin Eyebrow | `.weapon-game` | `Gamers` | `0.85rem` | `400` | `uppercase`, `letter-spacing: 0.08em` |
-| Section Micro-Label | `.section-label` | `Gamers` | `0.75rem` | `400` | `uppercase`, `letter-spacing: 0.08em` |
-| Dismiss Button | `.dismiss-clash-btn` | `Gamers` | `0.78rem` | `400` | — |
+| Welcome Title | `.welcome-title` | `Audiowide` | `clamp(2rem, 4.5vw, 3.5rem)` | `400` | `line-height: 1.25`, `letter-spacing: 0.03em` |
+| Weapon Name (Detail) | `.weapon-name` | `Audiowide` | `1.75rem` | `400` | `letter-spacing: 0.03em` |
+| Level Label | `.level-label` | `Audiowide` | `1rem` | `400` | `letter-spacing: 0.03em` |
+| Iconic User Name | `.weapon-user` | `Michroma` | `1rem` | `500` | — |
+| Welcome Prompt | `.welcome-prompt` | `Michroma` | `1rem` | `400` | `letter-spacing: 0.04em` |
+| Clash Result Title | `.clash-result-title` | `Michroma` | `1rem` | `600` | — |
+| Summary Text | `.weapon-summary` | `Michroma` | `0.98rem` | `400` | `line-height: 1.6` |
+| Hover Exhibit Label | `.exhibit-label` | `Michroma` | `0.95rem` | `400` | `letter-spacing: 0.02em` |
+| Detail List & Reason | `.weapon-details li`, `.clash-result-reason` | `Michroma` | `0.9rem` | `400` | `line-height: 1.4` – `1.45` |
+| Game / Origin Eyebrow | `.weapon-game` | `Michroma` | `0.85rem` | `400` | `uppercase`, `letter-spacing: 0.08em` |
+| Section Micro-Label | `.section-label` | `Michroma` | `0.75rem` | `400` | `uppercase`, `letter-spacing: 0.08em` |
+| Dismiss Button | `.dismiss-clash-btn` | `Michroma` | `0.78rem` | `400` | — |
 
 ---
 
