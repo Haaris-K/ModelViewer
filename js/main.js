@@ -309,6 +309,7 @@ let exhibitWidth = 280;
 let spacing = 340;
 let totalTrackWidth = 1700;
 let wrapRightLimit = window.innerWidth + 30;
+let bgOffsetX = 0;
 let lastFrameTime = performance.now();
 
 const exhibitStates = Array.from(exhibits).map(element => ({
@@ -360,6 +361,9 @@ function shiftConveyor(deltaX) {
         }
         state.element.style.transform = `translateX(${state.x}px)`;
     });
+
+    bgOffsetX += deltaX * 0.4;
+    museum.style.backgroundPosition = `${bgOffsetX.toFixed(1)}px center`;
 }
 
 /**
@@ -750,6 +754,7 @@ function updateLevelHud() {
         levelLabelEl.textContent = `Level ${MAX_LEVEL} (MAX)`;
         expTextEl.textContent = "MAX LEVEL";
         expBarFillEl.style.width = "100%";
+        expBarFillEl.classList.remove("has-pending-exp");
         return;
     }
 
@@ -757,6 +762,7 @@ function updateLevelHud() {
     levelLabelEl.textContent = `Level ${playerLevel}`;
     expTextEl.textContent = `${playerExp} / ${neededExp} EXP`;
     expBarFillEl.style.width = `${(playerExp / neededExp) * 100}%`;
+    expBarFillEl.classList.toggle("has-pending-exp", playerExp > 0);
 }
 
 /**

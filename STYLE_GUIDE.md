@@ -28,7 +28,8 @@ ModelViewer/
 │   ├── GamersDemoItalic.ttf
 │   └── GamersDemoRegular.ttf
 ├── images/
-│   └── background.png
+│   ├── background.png
+│   └── panorama.png
 ├── js/
 │   └── main.js
 ├── index.html
@@ -39,7 +40,7 @@ ModelViewer/
 
 ## 2. Color Palette & Surfaces
 
-The prototype keeps a neutral dark-over-photo color scheme so the 3D models and `images/background.png` remain the visual focus.
+The prototype keeps a neutral dark-over-photo color scheme so the 3D models and `images/panorama.png` remain the visual focus.
 
 | Token / Usage | Value | Where Used |
 | --- | --- | --- |
@@ -90,7 +91,7 @@ font-family: "Gamers", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, He
 ## 4. Layout, Layering & Breakpoints
 
 ### Full-Screen Museum Stage
-- `.museum` fills `100vw × 100vh` with `images/background.png` (`background-size: cover`, `background-position: center`), and `body` sets `overflow: hidden`.
+- `.museum` fills `100vw × 100vh` with `images/panorama.png` (`background-size: auto 100%`, `background-repeat: repeat-x`), scrolling horizontally in sync with the gallery (`bgOffsetX`), and `body` sets `overflow: hidden`.
 - Each `.exhibit` is `clamp(280px, 38vh, 460px)` wide and anchored to `bottom: 0`.
   - `.weapon-viewer` is `70vh` tall with `margin-bottom: -10vh` so it overlaps the top of the pedestal.
   - `.pedestal-viewer` (`3D/Pedestal.glb`) is `40vh` tall, covering `100vh` total height from top to bottom.
@@ -136,7 +137,7 @@ font-family: "Gamers", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, He
 - **Most Iconic User (`.iconic-user-box`):** Inset callout with a `3px` white left accent border inside `#info-panel`.
 - **Clash Controls (`.clash-section`):** Full-width `.compare-btn` toggles `#clash-picker`, which presents the remaining 4 weapons in a 2-column `.clash-options` grid (`gap: 8px`).
 - **Clash Result Box (`.clash-result`):** Bottom-left card (`left: 28%; bottom: 24px; width: 38%; max-width: 440px;`) positioned directly beneath the winning weapon, containing a header, `.dismiss-clash-btn`, winner title, and reason.
-- **Level & EXP HUD (`.level-hud`):** Bottom-right card (`right: 24px; bottom: 24px; width: 240px;`) visible only on the scrolling gallery screen, displaying `.level-label`, `.exp-text`, and `.exp-bar-fill`.
+- **Level & EXP HUD (`.level-hud`):** Bottom-right card (`right: 24px; bottom: 24px; width: 240px;`) visible only on the scrolling gallery screen, displaying `.level-label`, `.exp-text`, `.exp-bar-fill` (`#4ade80` green when pending EXP > 0, `#ffffff` otherwise), and an `.exp-tooltip` shown on hover explaining the level system and trivia EXP.
 - **Trivia Modal (`.trivia-modal`):** Centered overlay (`max-width: 480px`) with 4 multiple-choice `.trivia-option-btn` buttons (green `.is-correct` / red `.is-wrong` feedback states) and a `Continue` button.
 - **Back Button (`.back-btn`):** Fixed top-left (`top: 24px; left: 24px; border-radius: 6px;`), visible only in detail view.
 
