@@ -14,6 +14,7 @@ ModelViewer/
 │   ├── Kingdom Key.glb
 │   ├── Master Sword.glb
 │   ├── Monado.glb
+│   ├── Pedestal Modern.glb
 │   └── Pedestal.glb
 ├── css/
 │   └── style.css
@@ -96,8 +97,8 @@ font-family: "Michroma", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, 
 ### Full-Screen Museum Stage
 - `.museum` fills `100vw × 100vh` with `images/panorama.png` (`background-size: auto 100%`, `background-repeat: repeat-x`), scrolling horizontally in sync with the gallery (`bgOffsetX`), and `body` sets `overflow: hidden`.
 - Each `.exhibit` is `clamp(280px, 38vh, 460px)` wide and anchored to `bottom: 0`.
-  - `.weapon-viewer` is `70vh` tall with `margin-bottom: -10vh` so it overlaps the top of the pedestal.
-  - `.pedestal-viewer` (`3D/Pedestal.glb`) is `40vh` tall, covering `100vh` total height from top to bottom.
+  - `.weapon-viewer` is `72vh` tall with `margin-bottom: -14vh` so the weapon sits closely above the pedestal without clipping.
+  - `.pedestal-viewer` (`3D/Pedestal Modern.glb`) is `42vh` tall, covering `100vh` total height from top to bottom.
 
 ### Z-Index Stack
 
@@ -115,7 +116,7 @@ font-family: "Michroma", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, 
 | Welcome Overlay | `100` | `.welcome-screen` |
 
 ### Responsive Breakpoint (`max-width: 820px`)
-- `.exhibit` narrows to `clamp(220px, 48vw, 320px)` with `.weapon-viewer` at `68vh` (`margin-bottom: -8vh`).
+- `.exhibit` narrows to `clamp(220px, 48vw, 320px)` with `.weapon-viewer` at `70vh` (`margin-bottom: -12vh`) and `.pedestal-viewer` at `42vh`.
 - `.info-panel` anchors across the bottom (`left: 5%; right: 5%; bottom: 20px; width: auto;`).
 - `.clash-result` sits above the info panel (`left: 5%; right: 5%; top: 46%; width: auto;`).
 - In `js/main.js`, `getDetailPlacement()` centers zoomed swords horizontally (`50%` X, `30%` Y—or `25%` Y when a clash result is shown).
@@ -129,7 +130,7 @@ font-family: "Michroma", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, 
   - Weapons default to `camera-orbit="0deg 75deg 110%"` and `field-of-view="auto"`.
   - `disable-zoom` is set on every `<model-viewer>` so users cannot zoom models out of visual bounds.
   - `camera-controls` is omitted in gallery view and only added after zooming into a weapon's detail view.
-- **Pedestals:** Every `.pedestal-viewer` uses `3D/Pedestal.glb` with `pointer-events: none` and fades out (`opacity: 0`) when `.exhibit.is-zoomed` is active.
+- **Pedestals:** Every `.pedestal-viewer` uses `3D/Pedestal Modern.glb` with `pointer-events: none` and fades out (`opacity: 0`) when `.exhibit.is-zoomed` is active.
 
 ---
 
